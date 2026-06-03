@@ -1,0 +1,2027 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rupiah Intelligence · Analytics Platform</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <style>
+      /* ══════════════════════════════════════════════════════
+         DESIGN SYSTEM — RUPIAH INTELLIGENCE 2026
+         Aesthetic: Precision Monochrome · Enterprise Refined
+       ══════════════════════════════════════════════════════ */
+      :root {
+        /* Canvas */
+        --canvas: #f7f8fa;
+        --surface: #ffffff;
+        --surface-2: #f9fafb;
+        --surface-3: #f2f4f7;
+        --overlay: rgba(255, 255, 255, 0.94);
+
+        /* Text — strict hierarchy */
+        --t-primary: #0a0f1e;
+        --t-secondary: #1e2a3a;
+        --t-body: #374151;
+        --t-muted: #6b7280;
+        --t-faint: #9ca3af;
+        --t-ghost: #d1d5db;
+
+        /* Borders */
+        --b-subtle: rgba(15, 23, 42, 0.055);
+        --b-default: rgba(15, 23, 42, 0.1);
+        --b-medium: rgba(15, 23, 42, 0.15);
+        --b-strong: rgba(15, 23, 42, 0.22);
+
+        /* Brand */
+        --blue-900: #0c1f5c;
+        --blue-800: #1034a6;
+        --blue-700: #1d4ed8;
+        --blue-600: #2563eb;
+        --blue-500: #3b82f6;
+        --blue-400: #60a5fa;
+        --blue-100: #dbeafe;
+        --blue-50: #eff6ff;
+
+        --slate-700: #334155;
+        --slate-600: #475569;
+        --slate-400: #94a3b8;
+        --cyan-600: #0891b2;
+        --cyan-500: #06b6d4;
+        --amber-500: #f59e0b;
+        --amber-600: #d97706;
+        --red-500: #ef4444;
+        --red-600: #dc2626;
+        --emerald-500: #10b981;
+        --teal-500: #14b8a6;
+
+        /* Shadows */
+        --sh-xs: 0 1px 2px rgba(10, 15, 30, 0.04);
+        --sh-sm: 0 2px 8px rgba(10, 15, 30, 0.06);
+        --sh-md: 0 4px 20px rgba(10, 15, 30, 0.07), 0 1px 4px rgba(10, 15, 30, 0.04);
+        --sh-lg: 0 8px 32px rgba(10, 15, 30, 0.09), 0 2px 8px rgba(10, 15, 30, 0.05);
+        --sh-xl: 0 16px 48px rgba(10, 15, 30, 0.12), 0 4px 12px rgba(10, 15, 30, 0.06);
+
+        /* Radii */
+        --r-xs: 6px;
+        --r-sm: 10px;
+        --r-md: 14px;
+        --r-lg: 18px;
+        --r-xl: 22px;
+        --r-2xl: 28px;
+        --r-pill: 9999px;
+
+        /* Transition */
+        --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--canvas);
+        color: var(--t-body);
+        font-family:
+          "DM Sans",
+          -apple-system,
+          sans-serif;
+        font-size: 13.5px;
+        line-height: 1.65;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Refined scrollbar */
+      ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--b-default);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--b-medium);
+      }
+
+      /* ══════════════════════════════
+          NAVBAR
+         ══════════════════════════════ */
+      .navbar-custom {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        z-index: 1050;
+        height: 54px;
+        background: var(--overlay);
+        backdrop-filter: blur(24px) saturate(160%);
+        -webkit-backdrop-filter: blur(24px) saturate(160%);
+        border: 1px solid var(--b-subtle);
+        border-radius: var(--r-xl);
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow:
+          var(--sh-md),
+          0 0 0 0.5px rgba(255, 255, 255, 0.6) inset;
+        transition: box-shadow 0.3s var(--ease);
+      }
+
+      .brand-wrap {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        background: var(--blue-600);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 15px;
+        box-shadow: 0 2px 10px rgba(37, 99, 235, 0.32);
+        position: relative;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .brand-mark::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 50%;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 10px 10px 50% 50%;
+      }
+
+      .brand-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--t-primary);
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+
+      .brand-tagline {
+        display: block;
+        font-size: 9.5px;
+        font-weight: 500;
+        color: var(--t-faint);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-top: 1px;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-chip {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--surface-3);
+        border: 1px solid var(--b-subtle);
+        border-radius: var(--r-pill);
+        padding: 4px 12px;
+        font-size: 11.5px;
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 500;
+        color: var(--t-muted);
+      }
+
+      .status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--emerald-500);
+        box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.18);
+      }
+
+      /* ══════════════════════════════
+          SIDEBAR
+         ══════════════════════════════ */
+      #sidebar {
+        position: fixed;
+        top: 78px;
+        left: 12px;
+        bottom: 12px;
+        width: 216px;
+        background: var(--surface);
+        border: 1px solid var(--b-subtle);
+        border-radius: var(--r-xl);
+        overflow-y: auto;
+        overflow-x: hidden;
+        z-index: 1000;
+        padding: 8px 0 12px;
+        box-shadow: var(--sh-md);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.28s var(--ease);
+      }
+
+      .sb-label {
+        font-size: 9.5px;
+        font-weight: 700;
+        color: var(--t-ghost);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        padding: 14px 16px 5px;
+      }
+
+      .nav-sidebar .nav-link {
+        color: var(--t-muted);
+        padding: 7.5px 10px;
+        border-radius: var(--r-sm);
+        margin: 1px 8px;
+        font-size: 13px;
+        font-weight: 500;
+        transition: all 0.16s var(--ease);
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        letter-spacing: -0.01em;
+        position: relative;
+      }
+
+      .nav-sidebar .nav-link i {
+        font-size: 14px;
+        color: var(--t-ghost);
+        transition: color 0.16s;
+        flex-shrink: 0;
+        width: 16px;
+        text-align: center;
+      }
+
+      .nav-sidebar .nav-link:hover {
+        background: var(--surface-3);
+        color: var(--t-secondary);
+      }
+
+      .nav-sidebar .nav-link:hover i {
+        color: var(--t-muted);
+      }
+
+      .nav-sidebar .nav-link.active {
+        background: var(--blue-50);
+        color: var(--blue-700);
+        font-weight: 600;
+      }
+
+      .nav-sidebar .nav-link.active i {
+        color: var(--blue-600);
+      }
+
+      .nav-sidebar .nav-link.active::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 2.5px;
+        height: 52%;
+        background: var(--blue-600);
+        border-radius: 0 2.5px 2.5px 0;
+        margin-left: -1px;
+      }
+
+      .sb-divider {
+        border: none;
+        border-top: 1px solid var(--b-subtle);
+        margin: 10px 14px;
+      }
+
+      .sb-footer {
+        margin-top: auto;
+      }
+
+      /* ══════════════════════════════
+          MAIN CONTENT
+         ══════════════════════════════ */
+      #main-content {
+        margin-left: 240px;
+        margin-top: 78px;
+        padding: 22px 24px 36px;
+        min-height: calc(100vh - 78px);
+      }
+
+      .section-panel {
+        display: none;
+      }
+      .section-panel.active {
+        display: block;
+        animation: enterPage 0.28s var(--ease) both;
+      }
+
+      @keyframes enterPage {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .page-header {
+        margin-bottom: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .page-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--t-primary);
+        letter-spacing: -0.035em;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .page-title i {
+        font-size: 16px;
+        color: var(--blue-600);
+      }
+
+      /* ══════════════════════════════
+          STAT CARDS
+         ══════════════════════════════ */
+      .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--b-subtle);
+        border-radius: var(--r-xl);
+        padding: 20px 20px 18px;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--sh-sm);
+        transition:
+          transform 0.2s var(--spring),
+          box-shadow 0.2s var(--ease);
+      }
+
+      .stat-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1.5px;
+        border-radius: var(--r-xl) var(--r-xl) 0 0;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--sh-lg);
+      }
+
+      .stat-card.accent-blue::before {
+        background: var(--blue-600);
+      }
+      .stat-card.accent-slate::before {
+        background: var(--slate-600);
+      }
+      .stat-card.accent-teal::before {
+        background: var(--teal-500);
+      }
+      .stat-card.accent-amber::before {
+        background: var(--amber-500);
+      }
+
+      .stat-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: var(--r-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        margin-bottom: 16px;
+      }
+
+      .stat-icon.blue {
+        background: rgba(37, 99, 235, 0.08);
+        color: var(--blue-600);
+      }
+      .stat-icon.slate {
+        background: rgba(51, 65, 85, 0.07);
+        color: var(--slate-700);
+      }
+      .stat-icon.teal {
+        background: rgba(20, 184, 166, 0.08);
+        color: var(--teal-500);
+      }
+      .stat-icon.amber {
+        background: rgba(245, 158, 11, 0.09);
+        color: var(--amber-600);
+      }
+
+      .stat-value {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--t-primary);
+        letter-spacing: -0.05em;
+        line-height: 1;
+        margin-bottom: 5px;
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .stat-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--t-faint);
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+      }
+
+      .stat-trend {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        font-size: 10px;
+        font-weight: 700;
+        font-family: "JetBrains Mono", monospace;
+        background: rgba(16, 185, 129, 0.09);
+        color: #059669;
+        border: 1px solid rgba(16, 185, 129, 0.18);
+        border-radius: var(--r-pill);
+        padding: 2px 8px;
+      }
+
+      /* ══════════════════════════════
+          ANALYSIS CARDS
+         ══════════════════════════════ */
+      .analysis-card {
+        background: var(--surface);
+        border: 1px solid var(--b-subtle);
+        border-radius: var(--r-xl);
+        margin-bottom: 16px;
+        box-shadow: var(--sh-sm);
+        overflow: hidden;
+        transition: box-shadow 0.2s var(--ease);
+      }
+
+      .analysis-card:hover {
+        box-shadow: var(--sh-lg);
+      }
+
+      .analysis-card .card-header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--b-subtle);
+        padding: 13px 18px;
+        font-weight: 600;
+        font-size: 12.5px;
+        color: var(--t-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        letter-spacing: -0.01em;
+      }
+
+      .analysis-card .card-header > span:first-child,
+      .analysis-card .card-header > span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .analysis-card .card-header i {
+        color: var(--t-faint);
+        font-size: 13px;
+      }
+
+      .analysis-card .card-body {
+        padding: 18px;
+      }
+
+      /* ══════════════════════════════
+          BUTTONS
+         ══════════════════════════════ */
+      .btn-run {
+        background: var(--blue-600) !important;
+        border: none !important;
+        color: #fff !important;
+        font-weight: 600 !important;
+        font-size: 12.5px !important;
+        border-radius: var(--r-pill) !important;
+        padding: 8px 18px !important;
+        letter-spacing: -0.01em !important;
+        transition: all 0.18s var(--ease) !important;
+        cursor: pointer !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        box-shadow:
+          0 1px 4px rgba(37, 99, 235, 0.28),
+          0 0 0 0 rgba(37, 99, 235, 0) !important;
+        position: relative !important;
+        overflow: hidden !important;
+      }
+
+      .btn-run::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+        border-radius: inherit;
+        pointer-events: none;
+      }
+
+      .btn-run:hover {
+        background: var(--blue-700) !important;
+        transform: translateY(-1px) !important;
+        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.32) !important;
+        color: #fff !important;
+      }
+
+      .btn-run:active {
+        transform: scale(0.98) !important;
+      }
+
+      .btn-run.btn-sm {
+        padding: 6px 15px !important;
+        font-size: 12px !important;
+      }
+
+      .btn-ghost {
+        background: var(--surface);
+        border: 1px solid var(--b-default);
+        color: var(--t-body);
+        border-radius: var(--r-pill);
+        padding: 6px 14px;
+        font-size: 12.5px;
+        font-weight: 500;
+        transition: all 0.16s var(--ease);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        box-shadow: var(--sh-xs);
+        text-decoration: none;
+      }
+
+      .btn-ghost:hover {
+        background: var(--surface-3);
+        border-color: var(--b-medium);
+        color: var(--t-primary);
+        transform: translateY(-1px);
+        box-shadow: var(--sh-sm);
+      }
+
+      .btn-export {
+        background: var(--surface);
+        border: 1px solid var(--b-default);
+        color: var(--t-muted);
+        border-radius: var(--r-pill);
+        padding: 6px 14px;
+        font-size: 12.5px;
+        font-weight: 500;
+        transition: all 0.16s var(--ease);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        box-shadow: var(--sh-xs);
+        text-decoration: none;
+      }
+
+      .btn-export:hover {
+        border-color: rgba(8, 145, 178, 0.35);
+        color: var(--cyan-600);
+        background: rgba(8, 145, 178, 0.04);
+        transform: translateY(-1px);
+      }
+
+      .btn-icon {
+        width: 34px;
+        height: 34px;
+        border: 1px solid var(--b-default);
+        background: var(--surface);
+        border-radius: var(--r-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.15s;
+        color: var(--t-body);
+        font-size: 15px;
+        box-shadow: var(--sh-xs);
+      }
+
+      .btn-icon:hover {
+        background: var(--surface-3);
+        color: var(--t-primary);
+      }
+
+      /* ══════════════════════════════
+          TRENDING WORD BARS
+         ══════════════════════════════ */
+      .tw-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 2px;
+        border-bottom: 1px solid rgba(10, 15, 30, 0.04);
+        border-radius: 6px;
+        transition: background 0.12s;
+      }
+
+      .tw-row:last-child {
+        border-bottom: none;
+      }
+      .tw-row:hover {
+        background: var(--surface-3);
+      }
+
+      .tw-rank {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--t-ghost);
+        min-width: 16px;
+        text-align: right;
+        font-weight: 500;
+      }
+
+      .tw-word {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11.5px;
+        color: var(--t-secondary);
+        min-width: 110px;
+        font-weight: 500;
+      }
+
+      .tw-bar {
+        flex: 1;
+        height: 3px;
+        background: var(--b-subtle);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .tw-bar-fill {
+        height: 100%;
+        background: var(--blue-600);
+        border-radius: 3px;
+        transition: width 0.6s var(--ease);
+      }
+
+      .tw-count {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--t-muted);
+        min-width: 42px;
+        text-align: right;
+        font-weight: 500;
+      }
+
+      /* ══════════════════════════════
+          BADGES & PILLS
+         ══════════════════════════════ */
+      .live-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(239, 68, 68, 0.06);
+        border: 1px solid rgba(239, 68, 68, 0.18);
+        color: var(--red-600);
+        border-radius: var(--r-pill);
+        padding: 3px 10px;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+      }
+
+      .live-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--red-500);
+        animation: blink 1.4s ease-in-out infinite;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      .topic-badge {
+        background: var(--blue-50);
+        color: var(--blue-700);
+        border: 1px solid rgba(37, 99, 235, 0.14);
+        border-radius: var(--r-pill);
+        padding: 2px 10px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .keyword-pill {
+        display: inline-block;
+        background: var(--surface-3);
+        border: 1px solid var(--b-subtle);
+        color: var(--t-body);
+        border-radius: var(--r-xs);
+        padding: 2px 8px;
+        font-size: 11.5px;
+        margin: 2px 2px;
+        font-family: "JetBrains Mono", monospace;
+        transition: all 0.14s;
+      }
+
+      .keyword-pill:hover {
+        border-color: rgba(37, 99, 235, 0.25);
+        background: var(--blue-50);
+        color: var(--blue-700);
+      }
+
+      .metric-badge {
+        font-size: 11px;
+        padding: 3px 9px;
+        border-radius: var(--r-xs);
+        font-weight: 600;
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      /* ══════════════════════════════
+          ALERTS
+         ══════════════════════════════ */
+      .alert-info-custom {
+        background: rgba(8, 145, 178, 0.04);
+        border: 1px solid rgba(8, 145, 178, 0.15);
+        color: #075985;
+        border-radius: var(--r-md);
+        padding: 11px 15px;
+        font-size: 12.5px;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .alert-warn-custom {
+        background: rgba(245, 158, 11, 0.04);
+        border: 1px solid rgba(245, 158, 11, 0.18);
+        color: #92400e;
+        border-radius: var(--r-md);
+        padding: 11px 15px;
+        font-size: 12.5px;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .alert-info-custom i,
+      .alert-warn-custom i {
+        flex-shrink: 0;
+        margin-top: 1px;
+        font-size: 14px;
+      }
+
+      /* ══════════════════════════════
+          TABLES
+         ══════════════════════════════ */
+      .table-custom {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 12.5px;
+      }
+
+      .table-custom thead th {
+        background: var(--surface-2);
+        color: var(--t-faint);
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 9px 14px;
+        border-bottom: 1px solid var(--b-subtle);
+        position: sticky;
+        top: 0;
+        z-index: 2;
+      }
+
+      .table-custom tbody tr {
+        border-bottom: 1px solid rgba(10, 15, 30, 0.04);
+        transition: background 0.11s;
+      }
+
+      .table-custom tbody tr:last-child {
+        border-bottom: none;
+      }
+      .table-custom tbody tr:hover {
+        background: var(--surface-2);
+      }
+
+      .table-custom td {
+        padding: 9px 14px;
+        color: var(--t-body);
+        vertical-align: middle;
+      }
+
+      /* ══════════════════════════════
+          LOADING & OVERLAY
+         ══════════════════════════════ */
+      .loading-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: inherit;
+        z-index: 10;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .spinner-custom {
+        width: 28px;
+        height: 28px;
+        border: 2px solid rgba(37, 99, 235, 0.1);
+        border-top-color: var(--blue-600);
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .loading-text {
+        color: var(--t-muted);
+        font-size: 11.5px;
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      .skeleton {
+        background: linear-gradient(90deg, rgba(10, 15, 30, 0.04) 25%, rgba(10, 15, 30, 0.07) 50%, rgba(10, 15, 30, 0.04) 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.8s ease-in-out infinite;
+        border-radius: var(--r-xs);
+      }
+
+      @keyframes shimmer {
+        0% {
+          background-position: -200% 0;
+        }
+        100% {
+          background-position: 200% 0;
+        }
+      }
+
+      /* ══════════════════════════════
+          PROGRESS
+         ══════════════════════════════ */
+      .progress-track {
+        height: 4px;
+        background: var(--surface-3);
+        border-radius: var(--r-pill);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: var(--blue-600);
+        border-radius: var(--r-pill);
+        transition: width 0.5s var(--ease);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .progress-fill::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+        animation: shine 1.8s ease-in-out infinite;
+      }
+
+      @keyframes shine {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(200%);
+        }
+      }
+
+      .stream-stat {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .stream-stat-label {
+        font-size: 9.5px;
+        color: var(--t-faint);
+        text-transform: uppercase;
+        letter-spacing: 0.11em;
+        font-weight: 700;
+      }
+
+      .stream-stat-value {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--t-primary);
+        letter-spacing: -0.04em;
+      }
+
+      .centrality-table td,
+      .centrality-table th {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+
+      .result-img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        border-radius: var(--r-md);
+        border: 1px solid var(--b-strong);
+        box-shadow: var(--sh-md);
+        transition: box-shadow 0.25s var(--ease);
+        display: block;
+        margin: 0 auto;
+      }
+
+      .result-img:hover {
+        box-shadow: var(--sh-lg);
+      }
+
+      .input-custom {
+        background: var(--surface) !important;
+        border: 1px solid var(--b-default) !important;
+        border-radius: var(--r-xs) !important;
+        color: var(--t-primary) !important;
+        font-size: 13px !important;
+        padding: 6px 10px !important;
+        transition:
+          border-color 0.16s,
+          box-shadow 0.16s !important;
+        box-shadow: var(--sh-xs) !important;
+      }
+
+      .input-custom:focus {
+        border-color: rgba(37, 99, 235, 0.4) !important;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09) !important;
+        outline: none !important;
+      }
+
+      .input-label {
+        font-size: 11px;
+        color: var(--t-muted);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .log-entry {
+        padding: 7px 14px;
+        border-bottom: 1px solid rgba(10, 15, 30, 0.04);
+        font-size: 11px;
+        font-family: "JetBrains Mono", monospace;
+        color: var(--t-muted);
+        transition: background 0.1s;
+        animation: logIn 0.2s var(--ease) both;
+      }
+
+      @keyframes logIn {
+        from {
+          opacity: 0;
+          transform: translateX(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .log-entry:hover {
+        background: var(--surface-3);
+      }
+      .log-entry:last-child {
+        border-bottom: none;
+      }
+
+      .topic-card {
+        background: var(--surface-2);
+        border: 1px solid var(--b-subtle);
+        border-radius: var(--r-md);
+        padding: 14px 16px;
+        margin-bottom: 10px;
+        transition:
+          border-color 0.16s,
+          background 0.16s;
+      }
+
+      .topic-card:hover {
+        border-color: rgba(37, 99, 235, 0.18);
+        background: var(--blue-50);
+      }
+
+      .section-divider {
+        border: none;
+        border-top: 1px solid var(--b-subtle);
+        margin: 20px 0;
+      }
+
+      .sidebar-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 15, 30, 0.2);
+        z-index: 999;
+        backdrop-filter: blur(2px);
+      }
+      .sidebar-backdrop.show {
+        display: block;
+      }
+
+      .text-blue {
+        color: var(--blue-600) !important;
+      }
+      .text-amber {
+        color: var(--amber-600) !important;
+      }
+      .text-teal {
+        color: var(--teal-500) !important;
+      }
+      .text-red {
+        color: var(--red-500) !important;
+      }
+      .text-muted-col {
+        color: var(--t-muted) !important;
+      }
+      .text-primary-col {
+        color: var(--t-primary) !important;
+      }
+
+      @media (max-width: 768px) {
+        .navbar-custom {
+          left: 8px;
+          right: 8px;
+        }
+        #sidebar {
+          top: 76px;
+          left: 8px;
+          transform: translateX(calc(-100% - 24px));
+          box-shadow: var(--sh-xl);
+          z-index: 1001;
+        }
+        #sidebar.show {
+          transform: translateX(0);
+        }
+        #main-content {
+          margin-left: 0;
+          padding: 14px 14px 32px;
+        }
+        .stat-value {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <header class="navbar-custom">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn-icon d-md-none" id="sidebar-toggle">
+          <i class="bi bi-list"></i>
+        </button>
+        <a class="brand-wrap" href="#">
+          <div class="brand-mark">
+            <i class="bi bi-graph-up-arrow"></i>
+          </div>
+          <div>
+            <div class="brand-name">Rupiah Intelligence</div>
+            <span class="brand-tagline">Analytics Platform</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="nav-right">
+        <div class="nav-chip d-none d-sm-flex">
+          <span class="status-dot"></span>
+          <span id="nav-doc-count">–</span>
+          <span style="color: var(--t-ghost); margin-left: 3px">komentar</span>
+        </div>
+        <span id="realtime-badge" class="live-badge" style="display: none !important"> <span class="live-dot"></span>LIVE </span>
+      </div>
+    </header>
+
+    <nav id="sidebar">
+      <div class="sb-label">Analytics</div>
+      <ul class="nav flex-column nav-sidebar">
+        <li>
+          <a class="nav-link active" href="#" data-section="dashboard"><i class="bi bi-speedometer2"></i>Dashboard</a>
+        </li>
+        <li>
+          <a class="nav-link" href="#" data-section="lda"><i class="bi bi-diagram-3"></i>LDA Topics</a>
+        </li>
+        <li>
+          <a class="nav-link" href="#" data-section="bertopic"><i class="bi bi-cpu"></i>BERTopic</a>
+        </li>
+        <li>
+          <a class="nav-link" href="#" data-section="network"><i class="bi bi-share"></i>Network Analysis</a>
+        </li>
+        <li>
+          <a class="nav-link" href="#" data-section="spark"><i class="bi bi-lightning-charge"></i>Spark Streaming</a>
+        </li>
+        <li>
+          <a class="nav-link" href="#" data-section="wordcloud"><i class="bi bi-cloud"></i>WordCloud</a>
+        </li>
+      </ul>
+
+      <div class="sb-footer">
+        <hr class="sb-divider" />
+        <div class="sb-label">Export</div>
+        <ul class="nav flex-column nav-sidebar">
+          <li>
+            <a class="nav-link" href="/api/lda/export" target="_blank"><i class="bi bi-file-earmark-csv"></i>Export LDA CSV</a>
+          </li>
+          <li>
+            <a class="nav-link" href="/api/wordcloud/export" target="_blank"><i class="bi bi-image"></i>Export WordCloud</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div id="main-content">
+      <div class="section-panel active" id="section-dashboard">
+        <div class="page-header">
+          <h4 class="page-title"><i class="bi bi-speedometer2"></i>Dashboard</h4>
+          <div class="live-badge" style="display: none" id="dash-live-badge"><span class="live-dot"></span>Real-time</div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-xl-3">
+            <div class="stat-card accent-blue">
+              <div class="stat-icon blue"><i class="bi bi-chat-square-text"></i></div>
+              <div class="stat-value" id="stat-total-comments">–</div>
+              <div class="stat-label">Total Komentar</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="stat-card accent-amber">
+              <div class="stat-icon amber"><i class="bi bi-heart"></i></div>
+              <div class="stat-value" id="stat-total-likes">–</div>
+              <div class="stat-label">Total Likes</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="stat-card accent-teal">
+              <div class="stat-icon teal"><i class="bi bi-hash"></i></div>
+              <div class="stat-value" id="stat-total-hashtags">–</div>
+              <div class="stat-label">Total Hashtag</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="stat-card accent-slate">
+              <div class="stat-icon slate"><i class="bi bi-type"></i></div>
+              <div class="stat-value" id="stat-unique-words">–</div>
+              <div class="stat-label">Unique Words</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="analysis-card">
+              <div class="card-header">
+                <span><i class="bi bi-fire text-red"></i>Top 20 Trending Words</span>
+                <span class="metric-badge" style="background: var(--blue-50); color: var(--blue-700); border: 1px solid rgba(37, 99, 235, 0.12)">Live</span>
+              </div>
+              <div class="card-body" id="trending-words-container">
+                <div class="d-flex flex-column gap-2">
+                  <div class="skeleton" style="height: 13px; width: 100%"></div>
+                  <div class="skeleton" style="height: 13px; width: 90%"></div>
+                  <div class="skeleton" style="height: 13px; width: 80%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="analysis-card">
+              <div class="card-header">
+                <span><i class="bi bi-hash text-amber"></i>Top Hashtag</span>
+              </div>
+              <div class="card-body" id="top-hashtags-container">
+                <div class="d-flex flex-column gap-2">
+                  <div class="skeleton" style="height: 13px; width: 100%"></div>
+                  <div class="skeleton" style="height: 13px; width: 85%"></div>
+                  <div class="skeleton" style="height: 13px; width: 70%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mt-0">
+          <div class="col-md-4">
+            <div class="analysis-card">
+              <div class="card-header">
+                <span><i class="bi bi-bar-chart-line"></i>Distribusi Panjang Komentar</span>
+              </div>
+              <div class="card-body" id="length-dist-container">
+                <div class="skeleton" style="height: 120px"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-8">
+            <div class="analysis-card">
+              <div class="card-header">
+                <span><i class="bi bi-trophy text-amber"></i>Top Komentar by Likes</span>
+              </div>
+              <div class="card-body p-0" style="max-height: 300px; overflow-y: auto" id="top-comments-container">
+                <div class="p-4">
+                  <div class="skeleton" style="height: 12px; width: 100%; margin-bottom: 8px"></div>
+                  <div class="skeleton" style="height: 12px; width: 90%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-panel" id="section-lda">
+        <div class="page-header">
+          <h4 class="page-title"><i class="bi bi-diagram-3"></i>LDA Topic Modeling</h4>
+          <div class="d-flex gap-2 align-items-center flex-wrap">
+            <span class="input-label">Jumlah Topik</span>
+            <input type="number" id="lda-n-topics" value="7" min="2" max="20" class="form-control input-custom" style="width: 64px" />
+            <button class="btn-run btn-sm" id="btn-run-lda"><i class="bi bi-play-fill me-1"></i>Jalankan LDA</button>
+          </div>
+        </div>
+
+        <div class="alert-info-custom">
+          <i class="bi bi-info-circle"></i>
+          <span>Menggunakan <strong>sklearn LatentDirichletAllocation</strong> + <strong>CountVectorizer</strong>. Menampilkan perplexity, distribusi topik, dan kata dominan.</span>
+        </div>
+
+        <div class="row g-3 mb-3" id="lda-stats-row" style="display: none !important">
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-value" id="lda-n-topics-val">–</div>
+              <div class="stat-label">Jumlah Topik</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-value" id="lda-perplexity">–</div>
+              <div class="stat-label">Perplexity</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-value" id="lda-n-docs">–</div>
+              <div class="stat-label">Dokumen</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-value" id="lda-vocab-size">–</div>
+              <div class="stat-label">Vocabulary</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="analysis-card position-relative" id="lda-vis-card">
+          <div class="card-header"><span>Visualisasi LDA</span></div>
+          <div class="card-body text-center" id="lda-vis-body">
+            <p style="color: var(--t-faint); padding: 48px 0; font-size: 13.5px">Klik <strong style="color: var(--t-muted)">Jalankan LDA</strong> untuk memulai analisis.</p>
+          </div>
+        </div>
+
+        <div class="analysis-card" id="lda-topics-card" style="display: none">
+          <div class="card-header"><span>Topik & Kata Dominan</span></div>
+          <div class="card-body" id="lda-topics-body"></div>
+        </div>
+
+        <div class="analysis-card" id="lda-dist-card" style="display: none">
+          <div class="card-header">
+            <span>Distribusi Topik per Dokumen</span>
+            <span style="color: var(--t-faint); font-weight: 400; font-size: 12px">sampel 20</span>
+          </div>
+          <div class="card-body p-0" style="overflow-x: auto" id="lda-dist-body"></div>
+        </div>
+      </div>
+
+      <div class="section-panel" id="section-bertopic">
+        <div class="page-header">
+          <h4 class="page-title"><i class="bi bi-cpu"></i>BERTopic Analysis</h4>
+          <div class="d-flex gap-2 align-items-center flex-wrap">
+            <span class="input-label">Min Cluster</span>
+            <input type="number" id="bert-min-size" value="10" min="5" max="50" class="form-control input-custom" style="width: 64px" />
+            <button class="btn-run btn-sm" id="btn-run-bertopic"><i class="bi bi-play-fill me-1"></i>Jalankan BERTopic</button>
+          </div>
+        </div>
+
+        <div class="alert-warn-custom">
+          <i class="bi bi-hourglass-split"></i>
+          <span>Menggunakan <strong>SentenceTransformer all-MiniLM-L6-v2</strong> + <strong>UMAP</strong> + <strong>HDBSCAN</strong>. Proses bisa memakan waktu <strong>2–5 menit</strong>.</span>
+        </div>
+
+        <div class="row g-3 mb-3" id="bert-stats-row" style="display: none !important">
+          <div class="col-6 col-md-4">
+            <div class="stat-card">
+              <div class="stat-value" id="bert-n-topics-val">–</div>
+              <div class="stat-label">Jumlah Topik</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="stat-card">
+              <div class="stat-value" id="bert-n-docs">–</div>
+              <div class="stat-label">Dokumen</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="stat-card">
+              <div class="stat-value" id="bert-noise-count">–</div>
+              <div class="stat-label">Noise Docs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="analysis-card position-relative" id="bert-vis-card">
+          <div class="card-header"><span>Visualisasi Distribusi Topik</span></div>
+          <div class="card-body text-center" id="bert-vis-body">
+            <p style="color: var(--t-faint); padding: 48px 0; font-size: 13.5px">Klik <strong style="color: var(--t-muted)">Jalankan BERTopic</strong> untuk memulai analisis.</p>
+          </div>
+        </div>
+
+        <div class="analysis-card" id="bert-topics-card" style="display: none">
+          <div class="card-header"><span>Topic Info & Keywords</span></div>
+          <div class="card-body" id="bert-topics-body"></div>
+        </div>
+
+        <div class="analysis-card" id="bert-docs-card" style="display: none">
+          <div class="card-header">
+            <span>Distribusi Dokumen per Topik</span>
+          </div>
+          <div class="card-body p-0" style="overflow-x: auto" id="bert-docs-body"></div>
+        </div>
+      </div>
+
+      <div class="section-panel" id="section-network">
+        <div class="page-header">
+          <h4 class="page-title"><i class="bi bi-share"></i>Hashtag Network Analysis</h4>
+          <button class="btn-run btn-sm" id="btn-run-network"><i class="bi bi-play-fill me-1"></i>Analisis Network</button>
+        </div>
+
+        <div class="alert-info-custom">
+          <i class="bi bi-info-circle"></i>
+          <span>Menggunakan <strong>NetworkX</strong> untuk co-occurrence graph hashtag. Menghitung <strong>degree</strong>, <strong>betweenness</strong>, dan <strong>closeness centrality</strong>.</span>
+        </div>
+
+        <div class="analysis-card position-relative" id="net-vis-card">
+          <div class="card-header"><span>Network Graph Visualisasi</span></div>
+          <div class="card-body text-center" id="net-vis-body">
+            <p style="color: var(--t-faint); padding: 48px 0; font-size: 13.5px">Klik <strong style="color: var(--t-muted)">Analisis Network</strong> untuk memulai.</p>
+          </div>
+        </div>
+
+        <div class="row g-3" id="net-metrics-row" style="display: none">
+          <div class="col-md-4">
+            <div class="analysis-card">
+              <div class="card-header">
+                <span><i class="bi bi-diagram-2"></i>Degree Centrality</span>
+              </div>
+              <div class="card-body p-0" id="net-degree-body"></div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="analysis-card">
+              <div class="card-header">
+                <span><i class="bi bi-bezier2"></i>Betweenness Centrality</span>
+              </div>
+              <div class="card-body p-0" id="net-between-body"></div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="analysis-card">
+              <div class="card-header">
+                <span><i class="bi bi-arrows-fullscreen"></i>Closeness Centrality</span>
+              </div>
+              <div class="card-body p-0" id="net-close-body"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-panel" id="section-spark">
+        <div class="page-header">
+          <h4 class="page-title"><i class="bi bi-lightning-charge"></i>Apache Spark Streaming</h4>
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="btn-run btn-sm" id="btn-start-stream"><i class="bi bi-play-fill me-1"></i>Mulai Streaming</button>
+            <button class="btn-export" id="btn-stop-stream"><i class="bi bi-stop-fill me-1"></i>Stop</button>
+            <button class="btn-export" id="btn-spark-batch"><i class="bi bi-database me-1"></i>Batch Analysis</button>
+          </div>
+        </div>
+
+        <div class="alert-info-custom">
+          <i class="bi bi-info-circle"></i>
+          <span>Menggunakan <strong>PySpark SparkSession</strong> + <code>explode(split())</code> → <code>groupBy().count()</code>. Hasil dikirim realtime via <strong>Flask-SocketIO</strong>.</span>
+        </div>
+
+        <div class="analysis-card mb-3">
+          <div class="card-header">
+            <span><i class="bi bi-activity"></i>Stream Progress</span>
+            <span id="stream-badge" class="live-badge" style="display: none !important"> <span class="live-dot"></span>LIVE </span>
+          </div>
+          <div class="card-body">
+            <div class="row g-4 mb-4">
+              <div class="col-6 col-md-3">
+                <div class="stream-stat">
+                  <div class="stream-stat-label">Processed</div>
+                  <div class="stream-stat-value" id="stream-processed">0</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="stream-stat">
+                  <div class="stream-stat-label">Total</div>
+                  <div class="stream-stat-value" id="stream-total">0</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="stream-stat">
+                  <div class="stream-stat-label">Batch</div>
+                  <div class="stream-stat-value" id="stream-batch">0</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="stream-stat">
+                  <div class="stream-stat-label">Progress</div>
+                  <div class="stream-stat-value text-blue" id="stream-pct">0%</div>
+                </div>
+              </div>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="stream-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="analysis-card">
+              <div class="card-header">
+                <span><i class="bi bi-fire text-red"></i>Realtime Trending Words</span>
+              </div>
+              <div class="card-body" id="spark-trending-body">
+                <p style="color: var(--t-faint); text-align: center; padding: 24px 0; font-size: 13px">Belum ada data streaming.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="analysis-card">
+              <div class="card-header">
+                <span><i class="bi bi-clock-history"></i>Stream Log</span>
+              </div>
+              <div style="max-height: 320px; overflow-y: auto" id="stream-log"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="analysis-card mt-3" id="spark-batch-card" style="display: none">
+          <div class="card-header">
+            <span><i class="bi bi-graph-up"></i>Spark Batch Statistics</span>
+          </div>
+          <div class="card-body" id="spark-batch-body"></div>
+        </div>
+      </div>
+
+      <div class="section-panel" id="section-wordcloud">
+        <div class="page-header">
+          <h4 class="page-title"><i class="bi bi-cloud"></i>WordCloud</h4>
+          <div class="d-flex gap-2">
+            <button class="btn-run btn-sm" id="btn-gen-wordcloud"><i class="bi bi-play-fill me-1"></i>Generate WordCloud</button>
+            <a href="/api/wordcloud/export" class="btn-export" target="_blank"> <i class="bi bi-download me-1"></i>Export PNG </a>
+          </div>
+        </div>
+
+        <div class="analysis-card position-relative" id="wc-card">
+          <div class="card-header">
+            <span>WordCloud</span>
+            <span style="color: var(--t-faint); font-weight: 400; font-size: 12px">final_text Dataset</span>
+          </div>
+          <div class="card-body text-center" id="wc-body">
+            <p style="color: var(--t-faint); padding: 48px 0; font-size: 13.5px">Klik <strong style="color: var(--t-muted)">Generate WordCloud</strong> untuk memulai.</p>
+          </div>
+        </div>
+
+        <div class="analysis-card mt-3" id="wc-stats-card" style="display: none">
+          <div class="card-header"><span>Top Words</span></div>
+          <div class="card-body" id="wc-top-words-body"></div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+    <script>
+      /* ─── Utility ─── */
+      function fmtNum(n) {
+        if (n === null || n === undefined) return "–";
+        if (n >= 1000000) return (n / 1000000).toFixed(1) + "M";
+        if (n >= 1000) return (n / 1000).toFixed(1) + "K";
+        return n.toLocaleString("id-ID");
+      }
+
+      function showLoading(containerId, msg = "Sedang memproses...") {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.style.position = "relative";
+        el.querySelectorAll(".loading-overlay").forEach((e) => e.remove());
+        const overlay = document.createElement("div");
+        overlay.className = "loading-overlay";
+        overlay.innerHTML = `<div class="spinner-custom"></div><div class="loading-text">${msg}</div>`;
+        el.appendChild(overlay);
+      }
+
+      function hideLoading(containerId) {
+        const el = document.getElementById(containerId);
+        if (el) el.querySelectorAll(".loading-overlay").forEach((e) => e.remove());
+      }
+
+      function showError(containerId, msg) {
+        const el = document.getElementById(containerId);
+        if (el) el.innerHTML = `<div style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.18);color:#b91c1c;border-radius:10px;padding:12px 15px;font-size:12.5px">${msg}</div>`;
+      }
+
+      function trendingWordHTML(words, maxCount) {
+        if (!words || words.length === 0) return '<p style="color:var(--t-faint);font-size:13px">Tidak ada data.</p>';
+        const top = maxCount || words[0].count;
+        return words
+          .map(
+            (w, i) => `
+          <div class="tw-row">
+            <div class="tw-rank">${i + 1}</div>
+            <div class="tw-word">${w.word}</div>
+            <div class="tw-bar"><div class="tw-bar-fill" style="width:${Math.round((w.count / top) * 100)}%"></div></div>
+            <div class="tw-count">${fmtNum(w.count)}</div>
+          </div>`,
+          )
+          .join("");
+      }
+
+      function centralityTableHTML(items) {
+        if (!items || items.length === 0) return '<p class="p-3 text-muted">Tidak ada data network.</p>';
+        return `<table class="table-custom centrality-table">
+          <thead><tr><th>#</th><th>Node</th><th>Score</th></tr></thead>
+          <tbody>${items
+            .map(
+              (r, i) => `<tr>
+            <td style="color:var(--t-faint)">${i + 1}</td>
+            <td><span class="keyword-pill">${r.node}</span></td>
+            <td style="color:var(--amber-600);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600">${r.value.toFixed(4)}</td>
+          </tr>`,
+            )
+            .join("")}</tbody>
+        </table>`;
+      }
+
+      /* ─── Navigation ─── */
+      document.querySelectorAll("[data-section]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const sec = link.dataset.section;
+          document.querySelectorAll(".section-panel").forEach((p) => p.classList.remove("active"));
+          document.querySelectorAll("[data-section]").forEach((l) => l.classList.remove("active"));
+          document.getElementById("section-" + sec).classList.add("active");
+          link.classList.add("active");
+          if (window.innerWidth < 768) {
+            document.getElementById("sidebar").classList.remove("show");
+            document.getElementById("sidebar-backdrop").classList.remove("show");
+          }
+        });
+      });
+
+      const toggleSidebar = () => {
+        document.getElementById("sidebar").classList.toggle("show");
+        document.getElementById("sidebar-backdrop").classList.toggle("show");
+      };
+
+      document.getElementById("sidebar-toggle")?.addEventListener("click", toggleSidebar);
+      document.getElementById("sidebar-backdrop")?.addEventListener("click", toggleSidebar);
+
+      /* ─── Dashboard Stats ─── */
+      async function loadStats() {
+        try {
+          const res = await fetch("/api/stats");
+          const json = await res.json();
+
+          // Fallback penanganan jika root response langsung berupa data atau dibungkus .data
+          const d = json.data ? json.data : json;
+          if (json.status && json.status !== "ok") throw new Error(json.message || "Gagal mengambil statistik");
+
+          document.getElementById("stat-total-comments").textContent = fmtNum(d.total_comments);
+          document.getElementById("stat-total-likes").textContent = fmtNum(d.total_likes);
+          document.getElementById("stat-total-hashtags").textContent = fmtNum(d.total_hashtags);
+          document.getElementById("stat-unique-words").textContent = fmtNum(d.unique_words);
+          document.getElementById("nav-doc-count").textContent = fmtNum(d.total_comments);
+
+          document.getElementById("trending-words-container").innerHTML = trendingWordHTML(d.top_trending_words);
+
+          const ht = d.top_hashtags;
+          if (ht && ht.length) {
+            document.getElementById("top-hashtags-container").innerHTML = trendingWordHTML(
+              ht.map((h) => ({ word: h.tag.startsWith("#") ? h.tag : "#" + h.tag, count: h.count })),
+              ht[0].count,
+            );
+          } else {
+            document.getElementById("top-hashtags-container").innerHTML = '<p style="color:var(--t-faint);font-size:13px">Tidak ada hashtag ditemukan.</p>';
+          }
+
+          const ld = d.length_distribution;
+          if (ld) {
+            document.getElementById("length-dist-container").innerHTML = Object.entries(ld)
+              .map(
+                ([k, v]) => `
+              <div class="tw-row">
+                <div class="tw-word" style="min-width:90px;font-size:11.5px">${k}</div>
+                <div class="tw-bar"><div class="tw-bar-fill" style="background:var(--teal-500);opacity:0.8;width:${Math.round((v / d.total_comments) * 100)}%"></div></div>
+                <div class="tw-count">${fmtNum(v)}</div>
+              </div>`,
+              )
+              .join("");
+          }
+
+          if (d.top_liked_comments) {
+            document.getElementById("top-comments-container").innerHTML = `
+              <table class="table-custom">
+                <thead><tr><th>Likes</th><th>Komentar</th></tr></thead>
+                <tbody>${d.top_liked_comments
+                  .map(
+                    (r) => `<tr>
+                  <td style="white-space:nowrap"><span style="color:var(--amber-600);font-family:'JetBrains Mono',monospace;font-weight:700">${fmtNum(r.likes)}</span></td>
+                  <td style="max-width:500px;word-break:break-word">${r.comment}</td>
+                </tr>`,
+                  )
+                  .join("")}</tbody>
+              </table>`;
+          }
+        } catch (err) {
+          console.error("[Stats Error]", err);
+        }
+      }
+
+      /* ─── LDA ─── */
+      document.getElementById("btn-run-lda").addEventListener("click", async () => {
+        const n = document.getElementById("lda-n-topics").value || 7;
+        showLoading("lda-vis-card", `Menjalankan LDA (${n} topik)...`);
+        document.getElementById("lda-vis-body").innerHTML = "";
+        document.getElementById("lda-stats-row").style.setProperty("display", "none", "important");
+        document.getElementById("lda-topics-card").style.display = "none";
+        document.getElementById("lda-dist-card").style.display = "none";
+        try {
+          const res = await fetch(`/api/lda?n_topics=${n}`);
+          const json = await res.json();
+          hideLoading("lda-vis-card");
+
+          if (json.status && json.status !== "ok") throw new Error(json.message);
+          const d = json.data ? json.data : json;
+
+          document.getElementById("lda-n-topics-val").textContent = d.n_topics || n;
+          document.getElementById("lda-perplexity").textContent = d.perplexity ? fmtNum(Math.round(d.perplexity)) : "–";
+          document.getElementById("lda-n-docs").textContent = fmtNum(d.n_documents);
+          document.getElementById("lda-vocab-size").textContent = fmtNum(d.vocab_size);
+          document.getElementById("lda-stats-row").style.removeProperty("display");
+
+          // Render Image Base64
+          if (d.image_b64) {
+            document.getElementById("lda-vis-body").innerHTML = `<img src="data:image/png;base64,${d.image_b64}" class="result-img" alt="LDA Visualization"/>`;
+          } else {
+            document.getElementById("lda-vis-body").innerHTML = `<p class="text-danger p-3">Gagal memuat visualisasi grafik dari backend API.</p>`;
+          }
+
+          if (d.topics) {
+            document.getElementById("lda-topics-card").style.display = "";
+            document.getElementById("lda-topics-body").innerHTML = d.topics
+              .map(
+                (t) => `
+              <div class="topic-card">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <strong style="font-size:13px;color:var(--t-primary)">${t.label || "Topik " + t.topic_id}</strong>
+                  <span class="topic-badge">${d.topic_distribution?.find((x) => x.topic_id === t.topic_id)?.count || "–"} dok</span>
+                </div>
+                <div>${t.keywords.map(([w, s]) => `<span class="keyword-pill">${w} <span style="color:var(--amber-600)">(${typeof s === "number" ? s.toFixed(2) : s})</span></span>`).join("")}</div>
+              </div>`,
+              )
+              .join("");
+          }
+
+          if (d.sample_dominant) {
+            document.getElementById("lda-dist-card").style.display = "";
+            document.getElementById("lda-dist-body").innerHTML = `
+              <table class="table-custom">
+                <thead><tr><th>#</th><th>Preview Teks</th><th>Dominant Topic</th><th>Prob.</th></tr></thead>
+                <tbody>${d.sample_dominant
+                  .map(
+                    (r) => `<tr>
+                  <td style="color:var(--t-faint);font-family:'JetBrains Mono',monospace">${r.document_id || r.doc_id}</td>
+                  <td style="max-width:350px;word-break:break-word">${r.text_preview || r.preview}</td>
+                  <td><span class="topic-badge">${r.dominant_topic_label || r.topic_label}</span></td>
+                  <td style="color:var(--amber-600);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600">${r.topic_probability || r.probability}</td>
+                </tr>`,
+                  )
+                  .join("")}</tbody>
+              </table>`;
+          }
+        } catch (err) {
+          hideLoading("lda-vis-card");
+          showError("lda-vis-body", "Error: " + err.message);
+        }
+      });
+
+      /* ─── BERTopic ─── */
+      document.getElementById("btn-run-bertopic").addEventListener("click", async () => {
+        const minSize = document.getElementById("bert-min-size").value || 10;
+        showLoading("bert-vis-card", "Menjalankan BERTopic... (Bisa memakan waktu 2-5 menit)");
+        document.getElementById("bert-vis-body").innerHTML = "";
+        document.getElementById("bert-stats-row").style.setProperty("display", "none", "important");
+        document.getElementById("bert-topics-card").style.display = "none";
+        document.getElementById("bert-docs-card").style.display = "none";
+        try {
+          const res = await fetch(`/api/bertopic?min_topic_size=${minSize}`);
+          const json = await res.json();
+          hideLoading("bert-vis-card");
+
+          if (json.status && json.status !== "ok") throw new Error(json.message);
+          const d = json.data ? json.data : json;
+
+          document.getElementById("bert-n-topics-val").textContent = d.n_topics;
+          document.getElementById("bert-n-docs").textContent = fmtNum(d.n_documents);
+          document.getElementById("bert-noise-count").textContent = fmtNum(d.noise_count);
+          document.getElementById("bert-stats-row").style.removeProperty("display");
+
+          // Render Image Base64
+          if (d.image_b64) {
+            document.getElementById("bert-vis-body").innerHTML = `<img src="data:image/png;base64,${d.image_b64}" class="result-img" alt="BERTopic Visualization"/>`;
+          } else {
+            document.getElementById("bert-vis-body").innerHTML = `<p class="text-danger p-3">Gagal memuat visualisasi grafik BERTopic.</p>`;
+          }
+
+          if (d.topics) {
+            document.getElementById("bert-topics-card").style.display = "";
+            document.getElementById("bert-topics-body").innerHTML = d.topics
+              .slice(0, 15)
+              .map(
+                (t) => `
+              <div class="topic-card">
+                <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                  <strong style="font-size:13px;color:var(--t-primary)">Topik ${t.topic_id + 1}</strong>
+                  <span class="topic-badge">${fmtNum(t.count)} dok</span>
+                </div>
+                <div class="mb-2">${t.keywords
+                  .slice(0, 8)
+                  .map((k) => `<span class="keyword-pill">${k.word || k[0]} <span style="color:var(--amber-600)">(${k.score ? k.score.toFixed(3) : ""})</span></span>`)
+                  .join("")}</div>
+                ${t.representative_docs && t.representative_docs.length ? `<div class="mt-2">${t.representative_docs.map((doc) => `<div style="font-size:12px;color:var(--t-faint);font-style:italic;margin-top:4px">"${doc}"</div>`).join("")}</div>` : ""}
+              </div>`,
+              )
+              .join("");
+          }
+
+          if (d.doc_topics) {
+            document.getElementById("bert-docs-card").style.display = "";
+            document.getElementById("bert-docs-body").innerHTML = `
+              <table class="table-custom">
+                <thead><tr><th>#</th><th>Preview</th><th>Topik</th><th>Prob.</th></tr></thead>
+                <tbody>${d.doc_topics
+                  .map(
+                    (r) => `<tr>
+                  <td style="color:var(--t-faint);font-family:'JetBrains Mono',monospace">${r.doc_id}</td>
+                  <td style="max-width:350px;word-break:break-word">${r.preview}</td>
+                  <td><span class="topic-badge">${r.topic_label}</span></td>
+                  <td style="color:var(--amber-600);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600">${typeof r.probability === "number" ? r.probability.toFixed(3) : r.probability}</td>
+                </tr>`,
+                  )
+                  .join("")}</tbody>
+              </table>`;
+          }
+        } catch (err) {
+          hideLoading("bert-vis-card");
+          showError("bert-vis-body", "Error: " + err.message);
+        }
+      });
+
+      /* ─── Network ─── */
+      document.getElementById("btn-run-network").addEventListener("click", async () => {
+        showLoading("net-vis-card", "Membangun hashtag co-occurrence graph...");
+        document.getElementById("net-vis-body").innerHTML = "";
+        document.getElementById("net-metrics-row").style.display = "none";
+        try {
+          const res = await fetch("/api/network");
+          const json = await res.json();
+          hideLoading("net-vis-card");
+
+          if (json.status && json.status !== "ok") throw new Error(json.message);
+          const d = json.data ? json.data : json;
+
+          // Render Image Base64
+          if (d.image_b64) {
+            document.getElementById("net-vis-body").innerHTML = `
+              <div class="mb-3 d-flex gap-2 justify-content-center flex-wrap">
+                <span class="metric-badge" style="background:var(--blue-50);color:var(--blue-700);border:1px solid rgba(37,99,235,0.12)">${fmtNum(d.n_nodes || d.nodes_count)} Nodes</span>
+                <span class="metric-badge" style="background:rgba(239,68,68,0.06);color:var(--red-600);border:1px solid rgba(239,68,68,0.15)">${fmtNum(d.n_edges || d.edges_count)} Edges</span>
+              </div>
+              <img src="data:image/png;base64,${d.image_b64}" class="result-img" alt="Network Graph"/>`;
+          } else {
+            document.getElementById("net-vis-body").innerHTML = `<p class="text-danger p-3">Gagal memuat visualisasi grafik NetworkX.</p>`;
+          }
+
+          document.getElementById("net-metrics-row").style.display = "";
+          document.getElementById("net-degree-body").innerHTML = centralityTableHTML(d.top_degree);
+          document.getElementById("net-between-body").innerHTML = centralityTableHTML(d.top_betweenness);
+          document.getElementById("net-close-body").innerHTML = centralityTableHTML(d.top_closeness);
+        } catch (err) {
+          hideLoading("net-vis-card");
+          showError("net-vis-body", "Error: " + err.message);
+        }
+      });
+
+      /* ─── WordCloud ─── */
+      document.getElementById("btn-gen-wordcloud").addEventListener("click", async () => {
+        showLoading("wc-card", "Generating WordCloud...");
+        document.getElementById("wc-body").innerHTML = "";
+        document.getElementById("wc-stats-card").style.display = "none";
+        try {
+          const res = await fetch("/api/wordcloud");
+          const json = await res.json();
+          hideLoading("wc-card");
+
+          if (json.status && json.status !== "ok") throw new Error(json.message);
+          const d = json.data ? json.data : json;
+
+          // Render Image Base64
+          if (d.image_b64) {
+            document.getElementById("wc-body").innerHTML = `
+              <div class="mb-3 d-flex gap-2 justify-content-center">
+                <span class="metric-badge" style="background:rgba(239,68,68,0.06);color:var(--red-600);border:1px solid rgba(239,68,68,0.15)">${fmtNum(d.total_words)} Total Words</span>
+                <span class="metric-badge" style="background:var(--blue-50);color:var(--blue-700);border:1px solid rgba(37,99,235,0.12)">${fmtNum(d.unique_words)} Unique</span>
+              </div>
+              <img src="data:image/png;base64,${d.image_b64}" class="result-img" alt="WordCloud"/>`;
+          } else {
+            document.getElementById("wc-body").innerHTML = `<p class="text-danger p-3">Gagal memuat image WordCloud.</p>`;
+          }
+
+          document.getElementById("wc-stats-card").style.display = "";
+          document.getElementById("wc-top-words-body").innerHTML = trendingWordHTML(d.top_words);
+        } catch (err) {
+          hideLoading("wc-card");
+          showError("wc-body", "Error: " + err.message);
+        }
+      });
+
+      /* ─── Spark Streaming ─── */
+      const socket = io();
+      socket.on("connect", () => console.log("[SocketIO] Connected to streaming channel."));
+
+      socket.on("spark_update", (data) => {
+        document.getElementById("stream-processed").textContent = fmtNum(data.processed);
+        document.getElementById("stream-total").textContent = fmtNum(data.total);
+        document.getElementById("stream-batch").textContent = data.batch;
+        document.getElementById("stream-pct").textContent = data.progress + "%";
+        document.getElementById("stream-progress-fill").style.width = data.progress + "%";
+        document.getElementById("spark-trending-body").innerHTML = trendingWordHTML(data.trending_words);
+
+        const log = document.getElementById("stream-log");
+        const entry = document.createElement("div");
+        entry.className = "log-entry";
+        entry.innerHTML =
+          `<span style="color:var(--t-faint)">[Batch ${data.batch}]</span> ` +
+          `processed <strong style="color:var(--t-secondary)">${fmtNum(data.processed)}</strong> · ` +
+          `top: <span style="color:var(--amber-600)">${data.trending_words?.[0]?.word || "–"}</span>` +
+          ` <span style="color:var(--t-faint)">(${fmtNum(data.trending_words?.[0]?.count || 0)})</span>`;
+        log.prepend(entry);
+        while (log.children.length > 30) log.removeChild(log.lastChild);
+      });
+
+      socket.on("spark_complete", (data) => {
+        document.getElementById("stream-badge").style.setProperty("display", "none", "important");
+        document.getElementById("realtime-badge").style.setProperty("display", "none", "important");
+        if (data.final_trending)
+          document.getElementById("spark-trending-body").innerHTML =
+            `<div class="mb-2"><span style="background:rgba(16,185,129,0.08);color:#059669;border:1px solid rgba(16,185,129,0.18);border-radius:999px;padding:2px 10px;font-size:11px;font-weight:600">✓ Final Result</span></div>` +
+            trendingWordHTML(data.final_trending);
+
+        const log = document.getElementById("stream-log");
+        const done = document.createElement("div");
+        done.className = "log-entry";
+        done.innerHTML = `<span style="color:#059669;font-weight:600">✓ Streaming Selesai</span> — ${data.message} (${data.total_batches || data.batch || 0} batches)`;
+        log.prepend(done);
+      });
+
+      document.getElementById("btn-start-stream").addEventListener("click", async () => {
+        document.getElementById("stream-badge").style.removeProperty("display");
+        document.getElementById("realtime-badge").style.removeProperty("display");
+        document.getElementById("stream-log").innerHTML = "";
+        try {
+          const res = await fetch("/api/spark/stream/start", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ batch_size: 200 }),
+          });
+          const json = await res.json();
+          console.log("[Spark Stream Start]", json.message);
+        } catch (err) {
+          console.error(err);
+        }
+      });
+
+      document.getElementById("btn-stop-stream").addEventListener("click", async () => {
+        document.getElementById("stream-badge").style.setProperty("display", "none", "important");
+        document.getElementById("realtime-badge").style.setProperty("display", "none", "important");
+        await fetch("/api/spark/stream/stop", { method: "POST" });
+      });
+
+      document.getElementById("btn-spark-batch").addEventListener("click", async () => {
+        document.getElementById("spark-batch-card").style.display = "";
+        document.getElementById("spark-batch-body").innerHTML =
+          '<div style="text-align:center;padding:32px;color:var(--t-muted)"><div class="spinner-custom" style="margin:0 auto 14px"></div><div class="loading-text">Menjalankan Spark batch analysis...</div></div>';
+        try {
+          const res = await fetch("/api/spark/trending");
+          const json = await res.json();
+
+          if (json.status && json.status !== "ok") throw new Error(json.message);
+          const d = json.data ? json.data : json;
+          const s = d.spark_stats;
+
+          document.getElementById("spark-batch-body").innerHTML = `
+            <div class="row g-3 mb-4">
+              <div class="col-6 col-md-4">
+                <div class="stat-card">
+                  <div class="stat-value">${fmtNum(s?.total_likes)}</div>
+                  <div class="stat-label">Total Likes</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-4">
+                <div class="stat-card">
+                  <div class="stat-value">${s?.avg_likes || 0}</div>
+                  <div class="stat-label">Avg Likes</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-4">
+                <div class="stat-card">
+                  <div class="stat-value">${fmtNum(s?.max_likes)}</div>
+                  <div class="stat-label">Max Likes</div>
+                </div>
+              </div>
+            </div>
+            <p style="font-size:13px;font-weight:600;color:var(--t-secondary);margin-bottom:12px">Top 20 Trending Words (Apache Spark Batch)</p>
+            ${trendingWordHTML(d.trending_words)}`;
+        } catch (err) {
+          document.getElementById("spark-batch-body").innerHTML = `<div style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.18);color:#b91c1c;border-radius:10px;padding:12px 15px;font-size:12.5px">${err.message}</div>`;
+        }
+      });
+
+      /* ─── Init ─── */
+      window.addEventListener("DOMContentLoaded", () => {
+        loadStats();
+      });
+    </script>
+  </body>
+</html>
